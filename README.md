@@ -39,9 +39,9 @@ java -cp out Main
 
 ## Roadmap
 
-- [x ] Log sets, reps, and weight
-- [ x] Save data between runs
-- [x ] Personal records tracking
+- [x] Log sets, reps, and weight
+- [x] Save data between runs
+- [x] Personal records tracking
 - [ ] Custom day types and splits
 - [ ] Remove or reorder exercises
 
