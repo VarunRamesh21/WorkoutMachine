@@ -26,10 +26,14 @@ Here is the flowchart for how the program works:
 - **Where will data be stored?:** In a file called "workouts.txt" created by the program.
 
 ## Setup  
-You can clone the repository and run it using a bash terminal.  
+You can clone the repository and run it using a bash terminal. Copy and paste these one at a time. 
 ```bash
 git clone https://github.com/VarunRamesh21/WorkoutMachine.git
+```
+```bash
 cd WorkoutMachine
+```
+```bash
 javac src/*.java -d out
 ```
 ## Usage  
