@@ -38,7 +38,7 @@ public class WorkoutStorage {
         }
         else {
             try {
-                 BufferedReader br = new BufferedReader(new FileReader("workouts.txt"));
+                BufferedReader br = new BufferedReader(new FileReader("workouts.txt"));
                 Workout workout = null;
                 Exercise exercise = null;
                 String workoutLine = br.readLine();
@@ -61,14 +61,14 @@ public class WorkoutStorage {
                         }
 
                     } else if (workoutLine.startsWith("Exercise")) {
-                        if (workout != null && (workoutLine.indexOf(" - ") > 0)) {
-                            exercise = new Exercise(workoutLine.substring(workoutLine.indexOf(" - ") + 3).trim());
+                        if (workout != null && (workoutLine.indexOf("-") > 0)) {
+                            exercise = new Exercise(workoutLine.substring(workoutLine.indexOf("-") + 1).trim());
                             workout.addExercise(exercise);
 
                         }
                     } else if (workoutLine.startsWith("Set")) {
-                        if (exercise != null && (workoutLine.indexOf(" - ") >= 0) ) {
-                            String lineOfTheSetxReps = workoutLine.substring(workoutLine.indexOf(" - ") + 3).trim(); 
+                        if (exercise != null && (workoutLine.indexOf("-") >= 0) ) {
+                            String lineOfTheSetxReps = workoutLine.substring(workoutLine.indexOf("-") + 1).trim(); 
                             int xSymbolForSet = lineOfTheSetxReps.indexOf('x');
 
                             if (xSymbolForSet > 0 ) {
