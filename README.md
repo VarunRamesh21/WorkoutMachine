@@ -13,6 +13,8 @@ can be customized to any workout of your choosing and can be updated accordingly
 Here is the flowchart for how the program works:    
 ![Here is the flowerchart for how the program works:](docs/Flowchart.png)  
 
+
+
 - **Pick a Day:** you can choose push day, pull day, or leg day from the menu.  
 - **Make the Workout:** then choose which exercises to add to that day from the exercise list.  
 - **Save:** save the day and then you can see its final exercise list.  
@@ -42,6 +44,8 @@ java -cp out Main
 ```
 
 ## Roadmap
+
+![Here is the Eisenhower Matrix for updates to add:](docs/matrix.pdf)
 
 - [x] Log sets, reps, and weight
 - [x] Save data between runs
