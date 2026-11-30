@@ -21,11 +21,7 @@ public class Main {
                 Workout typeOfDay = null;
                 boolean choosingAWorkout = true;
                 while(choosingAWorkout) {
-                    IO.println("\nChoose type of day:");
-                    IO.println("1) Push Day");
-                    IO.println("2) Pull Day");
-                    IO.println("3) Leg Day");
-                    IO.println("0) Back to Main Menu");
+                    IO.println("\nChoose type of day:\n1) Push Day\n2) Pull Day\n3) Leg Day\n0) Back to Main Menu");
                     String dayChoice = IO.readln("> ").trim();
 
                     if (dayChoice.equals("1")) {
@@ -60,7 +56,8 @@ public class Main {
                             Exercise e = typeOfDay.getExercise(i);
                             IO.println((i+1) + ") " + e.getNameOfExercise());
                             for (int j = 0; j < e.getNumberOfSets(); j++) {
-                                IO.println("    Set " + (j+1) + " - " + e.getNumOfReps(j) + "x" + e.getWeightAtSet(j));
+                                IO.print("    Set " + (j+1) + " - ");
+                                IO.print(e.getNumOfReps(j) + "x" + e.getWeightAtSet(j));
                             }
                         }
 
@@ -87,6 +84,7 @@ public class Main {
                                 }
                             }
                             //this basically compares the objects by name instead of by the object
+                            //this is because a new object is created every time the same exercise is done again so it would be hard to compare.
 
                             boolean alreadyInList = false;
                              if (chosen != null) {
@@ -126,6 +124,7 @@ public class Main {
                                 }
 
                             //checked to see if exercise (ex) was a real value so reps and weight can be tracked by logset later
+                            // this is so we dont try to modify something thats null.
                             if (ex != null) {
                                 int reps = 0;
                                 while (reps < 1) {
@@ -141,7 +140,8 @@ public class Main {
                                 }
 
                             
-                                //we have to do weight = -1 here because you can do pullups with 0 added weight
+                                //we have to do I set the "weight = -1" here because you can do pullups with 0 added weight
+                                //its also easier to keep track if the weight is negative then its invalid.
                            double weight = -1;
                             while (weight < 0) {
                                 try {
@@ -154,6 +154,7 @@ public class Main {
                                 }
                             }
                             //logset is false when the exercise is full
+                            //this is so we can avoid a overflow error
                             if (ex.logSet(reps, weight)) {
                                 IO.println("you logged " + reps + " x " + weight + " for " + ex.getNameOfExercise() + ".");
                             } else {
@@ -183,8 +184,9 @@ public class Main {
                                 IO.println("Could not save");
                                 
                             }
-                            //heres 2 different shut offs workoutupdater leaves the workout screen and then running shuts everytihing off
+                            //heres 2 different shut offs workoutupdater leaves the workout screen and then running shuts everything off
                             //if you didnt have running = false you would go back to the main menu.
+                            //this is a better shutoff because you have to ensure both of them are off so you can'y modify the data outside the while loop.
                             workoutUpdater = true;
                             running = false;
                         }
@@ -205,15 +207,70 @@ public class Main {
             } else if (choice.equals("2")) {
                 //this reads the savedWorkouts and then you can see the nested loops
                 IO.println("\n+-+-+-+-+- Progress +-+-+-+-+-");
+
                 if (numWorkoutsSaved == 0) {
                     IO.println("you dont have any workouts saved");
                 } else {
+                    // this is the pr tracker after completing the mvp.
+                    String[] PRName = new String[30];
+                    int[] PRREPS = new int[30];
+                    double[] PRWEIGHT = new double[30];
+                    int NumberOfRecord = 0;
+
+                    for (int i = 0; i < numWorkoutsSaved; i++) {
+                        Workout workout = savedWorkouts[i];
+                        for (int j = 0; j < workout.getExerciseCount(); j++) {
+                            Exercise e = workout.getExercise(j);
+
+                            // this is to skip exercises without any sets because the default would return INTEGER.MIN_VALUE
+                            if (e.getNumberOfSets() > 0) {
+
+                                // I wrote this because this is how we go through the workouts.txt spot will start at -1 for each workout
+                                // -1 is an easy way to check if the exercise has been logged before, if updated then yes, if not then no.
+                                int spot = -1;
+                                for (int r = 0; r < NumberOfRecord; r++) {
+                                    if (PRName[r].equals(e.getNameOfExercise())) {
+                                        spot = r;
+                                    }
+                                }
+
+                                if (spot == -1) {
+                                    // if spot is -1 that means its the first time the exercise has been logged into the system.
+                                    // this makes it easier to track the pred exercise when multiple of it has been logged
+                                    PRName[NumberOfRecord] = e.getNameOfExercise();
+                                    PRREPS[NumberOfRecord] = e.getMaxReps();
+                                    PRWEIGHT[NumberOfRecord] = e.getMaxWeigt();
+                                    NumberOfRecord++;
+                                } else {
+                                    //this is if the exercise has been spotted previously.
+                                    if (e.getMaxReps() > PRREPS[spot]) {
+                                        PRREPS[spot] = e.getMaxReps();
+                                    }
+                                    if (e.getMaxWeigt() > PRWEIGHT[spot]) {
+                                        PRWEIGHT[spot] = e.getMaxWeigt();
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    IO.println("\n-+- Personal Records -+-");
+                    if (NumberOfRecord == 0) {
+                        IO.println("No PRS");
+                    } else {
+                        for (int r = 0; r < NumberOfRecord; r++) {
+                            IO.print(PRName[r] + " - Max reps: " + PRREPS[r]);
+                            IO.println("\nMax weight: " + PRWEIGHT[r]);
+                        }
+                    }
+
                     int allSets = 0;
 
                     int allReps = 0;
                     double allWeight = 0;
                     // this works because i runs thru the workouts, j runs through the workout's exerses, and k runs thru the sets.
                     // then mathematical calculations are performed on these values.
+                    //I made it this way because it allows for you to individually go through each of the exercises' sets and add them up.
 
                     for (int i = 0; i < numWorkoutsSaved; i++) {
                         Workout workout = savedWorkouts[i];
