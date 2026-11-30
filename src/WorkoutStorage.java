@@ -35,6 +35,9 @@ public class WorkoutStorage {
     }
     //this reads the file into the array and returns the number of workouts loaded into the array
     //this might not be the best way but it allows me to rerun to get the current workout and exercises.
+    // as in it reads the file from top to bottom. 
+    //this is because it needs to survive closing the program and if you have thing like null line or you dont know a workout name it wont crah
+    //but you lowkey cant edit it manually because if you mess something it can crash when read.
     public static int loadWorkouts(Workout[] workouts) {
         int count = 0;
         File f = new File("workouts.txt");

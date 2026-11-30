@@ -27,7 +27,7 @@ public class Workout {
         return availibleExercisesPerDay;
     }
 
-    //made this a boolean so it can show a message in the main class.
+    //made this a boolean so it can show a message in the main class. also strictly only 20 exercises in a workout.
     public boolean addExercise(Exercise e) {
         if (exerciseCount >= 20) {
             return false;
