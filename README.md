@@ -45,7 +45,7 @@ java -cp out Main
 
 ## Roadmap
 
-![Here is the Eisenhower Matrix for updates to add:](docs/matrix.pdf)
+![Here is the Eisenhower Matrix for updates to add:](docs/Matrix.pdf)
 
 - [x] Log sets, reps, and weight
 - [x] Save data between runs
