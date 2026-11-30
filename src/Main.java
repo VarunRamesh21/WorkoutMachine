@@ -1,6 +1,8 @@
-import java.io.IOException;
+
 
 public class Main {
+    //saved workouts are saved in savedWorkouts when the program is running and when its booted up they are saved from the workouts.txt file.
+    //the length is always 100 for this because thats the max but numWorkoutsSaved is the actual number.
     private static Workout[] savedWorkouts = new Workout[100];
     private static int numWorkoutsSaved = 0;
 
@@ -14,7 +16,7 @@ public class Main {
             IO.println("2) View Progress");
             IO.println("3) Quit");
             String choice = IO.readln("> \n").trim();
-
+            //this is where typeOfDay is made and it only happens when you start a workout.
             if (choice.equals("1")) {
                 Workout typeOfDay = null;
                 boolean choosingAWorkout = true;
@@ -77,12 +79,14 @@ public class Main {
                             String chosenExercise = IO.readln("> ").trim();
 
                             if (!chosenExercise.equals("0")) {
+                                //i just used .equals to match the typed number to what i was looking for because it was easier I couldve done a switch as well.
                             Exercise chosen = null;
                             for (int i = 0; i < possibleExercisesPerDay.length; i++) {
                                 if (chosenExercise.equals(String.valueOf(i + 1))) {
                                     chosen = possibleExercisesPerDay[i];
                                 }
                             }
+                            //this basically compares the objects by name instead of by the object
 
                             boolean alreadyInList = false;
                              if (chosen != null) {
@@ -92,7 +96,7 @@ public class Main {
                                     }
                                 }
                             }
-
+                            
                             if (chosen == null) {
                                 IO.println("That is not an option");
                             } else if (alreadyInList) {
@@ -121,10 +125,11 @@ public class Main {
                                     }
                                 }
 
-
+                            //checked to see if exercise (ex) was a real value so reps and weight can be tracked by logset later
                             if (ex != null) {
                                 int reps = 0;
                                 while (reps < 1) {
+                                    //keep asking to you get a valid number and using a try catch so it doesnt crash.
                                     try {
                                         reps = Integer.parseInt(IO.readln("Reps: ").trim());
                                         if (reps < 1) {
@@ -136,7 +141,7 @@ public class Main {
                                 }
 
                             
-
+                                //we have to do weight = -1 here because you can do pullups with 0 added weight
                            double weight = -1;
                             while (weight < 0) {
                                 try {
@@ -148,20 +153,20 @@ public class Main {
                                     IO.println("Enter a real number");
                                 }
                             }
-
+                            //logset is false when the exercise is full
                             if (ex.logSet(reps, weight)) {
                                 IO.println("you logged " + reps + " x " + weight + " for " + ex.getNameOfExercise() + ".");
                             } else {
                                 IO.println("you cant log more than 20 sets for " + ex.getNameOfExercise());
                             }
 
-                        
+                            
                             } else if (!choiceForExercise.equals("0")) {
                                 IO.println("That isn't an option");
                             }
                         }
                     } else if (pick.equals("3")) {
-
+                            //this is the save and quit and the updater is shut off first so you cant add any more data and mess up the values for the exercises
                          if (typeOfDay.getExerciseCount() == 0) {
                             IO.println("you cant save anything add an exercise");
                         } else if (numWorkoutsSaved >= savedWorkouts.length) {
@@ -178,6 +183,8 @@ public class Main {
                                 IO.println("Could not save");
                                 
                             }
+                            //heres 2 different shut offs workoutupdater leaves the workout screen and then running shuts everytihing off
+                            //if you didnt have running = false you would go back to the main menu.
                             workoutUpdater = true;
                             running = false;
                         }
@@ -196,7 +203,7 @@ public class Main {
 
                 }
             } else if (choice.equals("2")) {
-
+                //this reads the savedWorkouts and then you can see the nested loops
                 IO.println("\n+-+-+-+-+- Progress +-+-+-+-+-");
                 if (numWorkoutsSaved == 0) {
                     IO.println("you dont have any workouts saved");
@@ -205,6 +212,8 @@ public class Main {
 
                     int allReps = 0;
                     double allWeight = 0;
+                    // this works because i runs thru the workouts, j runs through the workout's exerses, and k runs thru the sets.
+                    // then mathematical calculations are performed on these values.
 
                     for (int i = 0; i < numWorkoutsSaved; i++) {
                         Workout workout = savedWorkouts[i];

@@ -5,20 +5,24 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 
 public class WorkoutStorage {
+    //This basically rewrites the entire workouts.txt after a set is completed and saved.
+    //it declares throwing IOException 
     
     public static void save(Workout[] workouts, int count) {
+        //using try catches because if theres an error it would close automatically
         try (PrintWriter out = new PrintWriter(new FileWriter("workouts.txt"))) {
 
             for (int i = 0; i < count; i++) {
                 Workout workout = workouts[i];
+                //this makes a blank line between workouts but not the first workout.
                 if (i > 0) {
                     out.println();
                 }
                 out.println("Workout: " + workout.getName() + " Day");
                 for (int j = 0; j < workout.getExerciseCount(); j++) {
-                    Exercise e = workout.getExercise(i);
-                    out.println("Exercise " + (i + 1) + " - " + e.getNameOfExercise());
-                    for (int k = 0; k < e.getNumOfReps(i); k++) {
+                    Exercise e = workout.getExercise(j);
+                    out.println("Exercise " + (j + 1) + " - " + e.getNameOfExercise());
+                    for (int k = 0; k < e.getNumberOfSets(); k++) {
 
                         out.println("Set " + (k + 1) + " - " + e.getNumOfReps(k) + "x" + e.getWeightAtSet(k));
                     }
@@ -29,7 +33,8 @@ public class WorkoutStorage {
 
         }
     }
-
+    //this reads the file into the array and returns the number of workouts loaded into the array
+    //this might not be the best way but it allows me to rerun to get the current workout and exercises.
     public static int loadWorkouts(Workout[] workouts) {
         int count = 0;
         File f = new File("workouts.txt");
@@ -96,7 +101,7 @@ public class WorkoutStorage {
         }
         
     }
-
+    //this is just a helper for the load function so if theres a pull workout it makes a pull object to be updated.
     public static Workout MakeANewDay(String workout) {
         if (workout.equals("Push")) {
             return new Push();

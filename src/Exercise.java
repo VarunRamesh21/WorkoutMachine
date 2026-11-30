@@ -1,5 +1,7 @@
 public class Exercise {
     private String nameOfExercise;
+    // reps and weightPerRep are biject so index i for one corresponds to index i of the other.
+    // There can only be 20 exercises in a workout.
     private int[] reps = new int[20];
     private double[] weightPerRep = new double[20];
     private int numOfSets = 0;
@@ -23,13 +25,13 @@ public class Exercise {
     public double getWeightAtSet(int idex) {
         return weightPerRep[idex];
     }
-
+    // i made this return a boolean value so in the main method if it returns false i can make it say something instead of a crash.
     public boolean logSet(int repeitions, double weight) {
         if (numOfSets >= 20) {
             return false;
         }
         else {
-
+            //this writes into the next index and then increases the numofsets by 1 which acts like a counter so the arrays stay synced.
             reps[numOfSets] = repeitions;
             weightPerRep[numOfSets] = weight;
             numOfSets++;
@@ -38,7 +40,7 @@ public class Exercise {
         }
         
     }
-
+    //so i start from the smallest value so that the first set entered always is greater than the min value.
     public int getMaxReps() {
         int max = Integer.MIN_VALUE;
         for (int i = 0; i < numOfSets; i++) {
@@ -49,6 +51,7 @@ public class Exercise {
         return max;
     }
 
+    //same idea as the getmaxreps.
     public double getMaxWeigt() {
         double max = Integer.MIN_VALUE;
         for (int i = 0; i < numOfSets; i++) {
