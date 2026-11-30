@@ -28,7 +28,7 @@ Here is the flowchart for how the program works:
 ## Setup  
 You can clone the repository and run it using a bash terminal.  
 ```bash
-git clone https://github.com/VRamesh0621/WorkoutMachine
+git clone https://github.com/VarunRamesh21/WorkoutMachine.git
 cd WorkoutMachine
 javac src/*.java -d out
 ```
